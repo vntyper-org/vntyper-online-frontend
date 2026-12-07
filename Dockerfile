@@ -1,6 +1,6 @@
 # frontend/Dockerfile
 
-FROM nginx:1.31.8-alpine-slim
+FROM nginx:1.31.10-alpine-slim
 
 # Upgrade packages to patch OS vulnerabilities and install gettext, bash, and curl for health checks
 RUN apk update && apk upgrade --no-cache && apk add --no-cache gettext bash curl
