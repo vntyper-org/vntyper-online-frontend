@@ -45,7 +45,7 @@ jobs:
         run: docker build -t vntyper-frontend:${{ github.sha }} .
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec # 0.34.2
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # 0.34.2
         with:
           image-ref: 'vntyper-frontend:${{ github.sha }}'
           format: 'sarif'
@@ -55,13 +55,13 @@ jobs:
           vuln-type: 'os,library'
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
         with:
           sarif_file: 'trivy-results.sarif'
 
       - name: Run Trivy (table output for logs)
-        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec # 0.34.2
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # 0.34.2
         with:
           image-ref: 'vntyper-frontend:${{ github.sha }}'
           format: 'table'
@@ -69,7 +69,7 @@ jobs:
           ignore-unfixed: true
 
       - name: Fail on critical vulnerabilities
-        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec # 0.34.2
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # 0.34.2
         with:
           image-ref: 'vntyper-frontend:${{ github.sha }}'
           format: 'table'
